@@ -1,8 +1,9 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
-      "source": "/api/v1/(.*)",
-      "destination": "https://iqraastore.vercel.app/api/v1/$1"
+      "source": "/api/:path*",
+      "destination": "https://iqraastore.vercel.app/api/:path*"
     },
     {
       "source": "/(.*)",
