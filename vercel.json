@@ -1,6 +1,9 @@
 {
-  "trailingSlash": true,
   "rewrites": [
+    {
+      "source": "/api/v1/:path*/",
+      "destination": "https://vercel.app"
+    },
     {
       "source": "/api/v1/:path*",
       "destination": "https://vercel.app*"
