@@ -1,9 +1,11 @@
+@'
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "$schema": "https://vercel.sh",
+  "trailingSlash": true,
   "rewrites": [
     {
       "source": "/api/v1/:path*",
-      "destination": "https://iqraastore.vercel.app/api/v1/:path*"
+      "destination": "https://vercel.app*"
     },
     {
       "source": "/(.*)",
@@ -11,3 +13,4 @@
     }
   ]
 }
+'@ | Set-Content -Path .\vercel.json -Encoding UTF8
