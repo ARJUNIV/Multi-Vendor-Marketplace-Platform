@@ -1,0 +1,99 @@
+.reg-container{
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 15px;
+    background: #f8fafc;
+    font-family: "Inter", sans-serif;
+}
+.reg-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+.reg-card h1{
+    margin-top: 2px;
+    color: #007A55;
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+.reg-card p{
+    text-align: center;
+    margin-top: 2px;
+    color: #64748b;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+.reg-card form{
+    width: 100%;
+}
+.form-group{
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10px;
+}
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 5px;
+}
+.form-group input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    outline: none;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+.form-group input::placeholder {
+    color: #94a3b8;
+}
+.form-group input:focus {
+    border-color: #007A55;
+    box-shadow: 0 0 0 3px rgba(0, 122, 85, 0.1);
+}
+.reg-card button{
+    width: 100%;
+    height: 49px;
+    background: #007A55;
+    color: #ffffff;
+    border: none;
+    font-size: 15px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    margin-top: 8px;
+}
+.reg-card button:hover{
+    background: #005c40;
+    transform: translateY(-1px);
+}
+.reg-card button:disabled {
+    background: #6b9e8c;
+    cursor: not-allowed;
+    transform: none;
+}
+.reg-card > p:last-of-type {
+    margin-top: 25px;
+    margin-bottom: 8px;
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+}
+.reg-card > a {
+    display: block;
+    text-align: center;
+    color: #007A55;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}

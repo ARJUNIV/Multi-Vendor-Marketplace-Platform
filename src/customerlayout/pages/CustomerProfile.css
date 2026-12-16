@@ -1,0 +1,147 @@
+.customer-profile {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    background: #f5f8f7;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Profile Card */
+.profile-card {
+    width: 100%;
+    max-width: 550px;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    text-align: center;
+}
+
+/* Profile Avatar */
+.profile-avatar {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #007a55, #00a878);
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 700;
+    border-radius: 50%;
+}
+
+/* Name and Email */
+.profile-card h2 {
+    color: #222;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.profile-card > p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* Divider */
+.profile-divider {
+    width: 100%;
+    height: 1px;
+    background: #e8eeeb;
+    margin: 20px 0;
+}
+
+/* Profile Details */
+.profile-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    text-align: left;
+}
+
+.profile-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 17px 5px;
+    border-bottom: 1px solid #edf1ef;
+}
+
+.profile-row:last-child {
+    border-bottom: none;
+}
+
+.profile-row label {
+    color: #777;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.profile-row p {
+    color: #222;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: right;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Loading and Error Messages */
+.customer-profile > h2,
+.customer-profile > p {
+    color: #555;
+    font-size: 16px;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .customer-profile {
+        padding: 30px 16px;
+    }
+
+    .profile-card {
+        max-width: 500px;
+        padding: 30px 25px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .customer-profile {
+        min-height: 70vh;
+        padding: 20px 12px;
+    }
+
+    .profile-card {
+        padding: 25px 18px;
+        border-radius: 12px;
+    }
+
+    .profile-avatar {
+        width: 75px;
+        height: 75px;
+        font-size: 25px;
+    }
+
+    .profile-card h2 {
+        font-size: 20px;
+    }
+
+    .profile-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+        padding: 14px 0;
+    }
+
+    .profile-row p {
+        text-align: left;
+        font-size: 14px;
+    }
+}

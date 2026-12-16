@@ -1,0 +1,250 @@
+
+.featured-product {
+  width: 100%;
+  padding: 22px 4%;
+  background: #f8faf9;
+  box-sizing: border-box;
+}
+
+/* HEADING */
+.featured-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.featured-heading h2 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 750;
+  color: #18352b;
+  letter-spacing: -0.5px;
+}
+
+.featured-heading button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #007a55;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.featured-heading button:hover {
+  background: #005c40;
+}
+
+/* PRODUCT GRID */
+.featured-cards-container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+/* PRODUCT CARD */
+.featured-card {
+  min-width: 0;
+  padding: 9px;
+  background: #ffffff;
+  border: 1px solid #e8eeeb;
+  border-radius: 13px;
+  overflow: hidden;
+  transition: 0.3s ease;
+}
+
+.featured-card:hover {
+  transform: translateY(-4px);
+  border-color: #b8ddce;
+  box-shadow: 0 8px 20px rgba(0, 90, 60, 0.09);
+}
+
+
+.product-image {
+  position: relative;
+  width: 100%;
+  height: 155px;
+  background: #f3f7f5;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.featured-card:hover .product-image img {
+  transform: scale(1.06);
+}
+
+/* DISCOUNT */
+.product-discount {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 5px 8px;
+  background: #e94b4b;
+  color: white;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  z-index: 2;
+}
+
+/* PRODUCT NAME */
+.featured-card h3 {
+  margin: 10px 0 6px;
+  color: #243b32;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  min-height: 20px;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* RATING */
+.product-rating {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 7px;
+  color: #8a9690;
+  font-size: 11px;
+}
+
+.product-rating svg {
+  color: #f5a623;
+  font-size: 12px;
+}
+
+.product-rating span:first-of-type {
+  color: #263b32;
+  font-weight: 700;
+}
+
+/* PRICE */
+.featured-card > p {
+  margin: 0 0 9px;
+  color: #007a55;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+/* VIEW DETAILS BUTTON */
+.featured-card > button {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #007a55;
+  border-radius: 7px;
+  background: #007a55;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.featured-card > button:hover {
+  background: #005c40;
+}
+
+/* LOADING */
+.featured-message {
+  padding: 20px;
+  text-align: center;
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* TABLET */
+@media (max-width: 800px) {
+  .featured-cards-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .product-image {
+    height: 145px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .featured-product {
+    padding: 18px 4%;
+  }
+
+  .featured-heading h2 {
+    font-size: 19px;
+  }
+
+  .featured-cards-container {
+    gap: 10px;
+  }
+
+  .featured-card {
+    padding: 7px;
+  }
+
+  .product-image {
+    height: 120px;
+  }
+
+  .featured-card h3 {
+    font-size: 12px;
+    margin: 8px 0 5px;
+  }
+
+  .product-rating {
+    font-size: 10px;
+    margin-bottom: 6px;
+  }
+
+  .featured-card > p {
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+
+  .featured-card > button {
+    padding: 8px 5px;
+    font-size: 11px;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 360px) {
+  .product-image {
+    height: 105px;
+  }
+
+  .featured-card h3 {
+    font-size: 11px;
+  }
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  .featured-card,
+  .product-image img,
+  .featured-heading button,
+  .featured-card > button {
+    transition: none;
+  }
+}

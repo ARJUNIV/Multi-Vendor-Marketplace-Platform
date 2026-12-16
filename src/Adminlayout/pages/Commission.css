@@ -1,0 +1,185 @@
+/* Main Page */
+.commission-page {
+  padding: 25px;
+  font-family: "Inter", sans-serif;
+  color: #333;
+}
+
+/* Header */
+.commission-header {
+  margin-bottom: 25px;
+}
+
+.commission-header h1 {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.commission-header p {
+  color: #777;
+  font-size: 14px;
+}
+
+/* Main Card */
+.commission-card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #e8e8e8;
+}
+
+/* Grid Layout */
+.commission-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+}
+
+/* Left Side */
+.commission-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  font-size: 14px;
+  outline: none;
+  background: #fff;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #007a55;
+}
+
+/* Right Side Preview */
+.commission-preview-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview-box {
+  width: 100%;
+  background: #f8faf9;
+  border: 1px solid #e5ebe8;
+  padding: 25px;
+  border-radius: 10px;
+}
+
+.preview-box h3 {
+  font-size: 18px;
+  margin-bottom: 25px;
+  color: #222;
+}
+
+.preview-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 18px;
+  font-size: 14px;
+  color: #666;
+}
+
+.preview-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  border-top: 1px solid #ddd;
+  padding-top: 18px;
+  margin-top: 20px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #007a55;
+}
+
+/* Footer */
+.commission-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 20px;
+  margin-top: 30px;
+  border-top: 1px solid #eee;
+  padding-top: 20px;
+}
+
+/* Save Button */
+.btn-save {
+  background: #007a55;
+  color: #fff;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-save:hover {
+  background: #005f42;
+}
+
+
+.save {
+  color: #007a55;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+@media (max-width: 768px) {
+  .commission-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .commission-page {
+    padding: 18px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .commission-page {
+    padding: 12px;
+  }
+
+  .commission-card {
+    padding: 16px;
+  }
+
+  .commission-header h1 {
+    font-size: 22px;
+  }
+
+  .commission-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-save {
+    width: 100%;
+  }
+}

@@ -1,0 +1,240 @@
+/* Main Page */
+.mh-add-product-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 25px 30px;
+  background: #f8fafc;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+/* Header Section */
+.mh-add-product-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.mh-add-product-header h1 {
+  font-size: 25px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 8px;
+}
+
+.mh-add-product-header p {
+  font-size: 14px;
+  color: #64748b;
+  margin: 0;
+}
+
+/* Back Button */
+.mh-back-button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.mh-back-button:hover {
+  background: #007a55;
+  color: #ffffff;
+  border-color: #007a55;
+}
+
+/* Form */
+.mh-add-product-form {
+  width: 100%;
+}
+
+/* Form Card */
+.mh-add-product-card {
+  width: 100%;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid #e8edf2;
+  border-radius: 12px;
+  box-sizing: border-box;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+/* Form Grid */
+.mh-add-product-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px 22px;
+}
+
+/* Form Group */
+.mh-add-product-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+/* Labels */
+.mh-add-product-form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+/* Input and Select */
+.mh-add-product-form-group input,
+.mh-add-product-form-group select {
+  width: 100%;
+  height: 45px;
+  padding: 0 13px;
+  border: 1px solid #dbe2e8;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
+  transition: 0.3s ease;
+}
+
+/* Placeholder */
+.mh-add-product-form-group input::placeholder {
+  color: #94a3b8;
+}
+
+/* Input Focus */
+.mh-add-product-form-group input:focus,
+.mh-add-product-form-group select:focus {
+  border-color: #007a55;
+  box-shadow: 0 0 0 3px rgba(0, 122, 85, 0.08);
+}
+
+/* Select Dropdown */
+.mh-add-product-form-group select {
+  cursor: pointer;
+}
+
+/* Action Buttons */
+.mh-add-product-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+/* Cancel Button */
+.mh-cancel-product {
+  padding: 11px 22px;
+  background: #ffffff;
+  border: 1px solid #dbe2e8;
+  border-radius: 7px;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.mh-cancel-product:hover {
+  background: #f1f5f9;
+}
+
+/* Save Button */
+.mh-save-product {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 24px;
+  background: #007a55;
+  border: 1px solid #007a55;
+  border-radius: 7px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.mh-save-product:hover {
+  background: #005c40;
+  border-color: #005c40;
+}
+
+/* Tablet Responsive */
+@media (max-width: 768px) {
+  .mh-add-product-page {
+    padding: 22px 20px;
+  }
+
+  .mh-add-product-card {
+    padding: 22px;
+  }
+
+  .mh-add-product-form-grid {
+    gap: 22px 16px;
+  }
+
+  .mh-add-product-header h1 {
+    font-size: 23px;
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 550px) {
+  .mh-add-product-page {
+    padding: 18px 14px;
+  }
+
+  .mh-add-product-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .mh-add-product-header h1 {
+    font-size: 21px;
+  }
+
+  .mh-add-product-header p {
+    font-size: 13px;
+  }
+
+  .mh-back-button {
+    padding: 9px 13px;
+  }
+
+  .mh-add-product-card {
+    padding: 18px 15px;
+  }
+
+  .mh-add-product-form-grid {
+    grid-template-columns: 1fr;
+    gap: 19px;
+  }
+
+  .mh-add-product-form-group input,
+  .mh-add-product-form-group select {
+    height: 44px;
+  }
+
+  .mh-add-product-actions {
+    flex-direction: column-reverse;
+    width: 100%;
+  }
+
+  .mh-cancel-product,
+  .mh-save-product {
+    width: 100%;
+    min-height: 44px;
+  }
+}

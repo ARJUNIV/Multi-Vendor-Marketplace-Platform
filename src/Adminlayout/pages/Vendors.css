@@ -1,0 +1,196 @@
+.vendors-section{
+    margin: 5px 1%;
+
+}
+.mh-vendors-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.mh-vendors-header h2{
+    font-size: 25px;
+    margin-bottom: 2px;
+    font-weight: 900;
+    color: #0f172a;
+}
+.mh-vendors-header p {
+    font-size: 13px;
+    margin-top: 5px;
+    color: lightslategrey;
+}
+.mh-btn-add-vendor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    gap: 10px;
+    padding: 8px 10px;
+    border: none;
+    color: aliceblue;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #005C40, #007A55, #009B6D);
+    ;
+}
+.mh-vendors-filter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+
+}
+
+.mh-vendors-search {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 70%;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    padding: 5px 16px;
+    border-radius: 10px;
+}
+
+.mh-vendors-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    color: #1e293b;
+    font-size: 15px;
+}
+.mh-vendor-filter-selects {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+}
+
+.mh-vendor-filter-selects select {
+    padding: 5px 16px;
+    border: 1px solid #e2e8f0;
+    outline: none;
+    border-radius: 10px;
+    background: #ffffff;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.mh-vendors-card{
+    margin-top: 10px;
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #eef2f6;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    overflow: hidden;
+}
+.mh-vendors-table{
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+.mh-vendors-table thead th{
+    text-align: left;
+    color: #64748b;
+    background: #f8fafc;
+    font-size: 15px;
+    border-bottom: 1px solid #e2e8f0;
+}
+.mh-vendors-table thead th.text-right {
+  text-align: right;
+}
+.mh-vendors-table tbody td {
+  padding:20px 5px;
+  border-bottom: 1px solid #f1f5f9;
+  
+}
+.mh-user-cell{
+    display: flex;
+    align-items: center;
+    
+    gap: 10px;
+}
+.mh-vendor-email {
+  color: #475569;
+}
+.mh-vendor-status {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 15px;
+  border-radius: 999px;
+  
+}
+.mh-vendor-status.approved{
+    color: #16a34a;
+    background: #dcfce7;
+}
+.mh-vendor-status.pending{
+    color: white;
+    background-color: rgb(218, 105, 25);
+}
+.mh-vendors-action{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: end;
+    background: none;
+  
+}
+.mh-vendors-action button{
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 7px;
+    border-radius: 4px;
+}
+
+.mh-edit-vendors.edit {
+  color: #64748b;
+}
+
+.mh-edit-vendors.edit:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.mh-delete-vendors.delete {
+  color: #ef4444;
+}
+
+.mh-delete-vendors.delete:hover {
+  background: #fef2f2;
+}
+.vendor-footer{
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    padding-top: 4px;
+}
+.mh-vendors-pagination{
+    display: flex;
+    align-items: center;
+    margin-top: 4px;
+    gap: 5px;
+}
+.vendors-page-num,
+.mh-vendors-arrow {
+  min-width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.vendors-page-num.active {
+  background: #008250;
+  border-color: #008250;
+  color: #ffffff;
+}

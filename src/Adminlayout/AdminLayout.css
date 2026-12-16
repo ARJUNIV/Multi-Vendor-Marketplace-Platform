@@ -1,0 +1,11 @@
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  max-width:100%;
+}
+
+.admin-content {
+  flex: 1;
+  padding: 30px;
+  min-width: 0;
+}
