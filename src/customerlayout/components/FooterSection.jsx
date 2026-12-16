@@ -12,12 +12,12 @@ import {
 
 const FooterSection = () => {
   const quickLinks = [
-    { name: "Home", href: "/" },
-    { name: "Shop", href: "/product" },
-    { name: "Categories", href: "/category" },
-    { name: "Featured Products", href: "/product" },
-    { name: "About Us", href: "/about" },
-  ];
+  { name: "Home", href: "/#home" },
+  { name: "Shop", href: "/product" },
+  { name: "Categories", href: "/#categories" },
+  { name: "Featured Products", href: "/#featured-products" },
+  { name: "About Us", href: "/about" },
+];
 
   const customerSupport = [
     { name: "My Account", href: "/account" },

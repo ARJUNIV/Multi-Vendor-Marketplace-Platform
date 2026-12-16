@@ -1,9 +1,9 @@
 import React, { Suspense, lazy } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import ProtectRoute from "./customerlayout/ProtectRoute";
+import ScrollToSection from "./ScrollToSection";
 
 const Homepage = lazy(() => import("./customerlayout/Homepage"));
-
 const CustomerLayout = lazy(() => import("./customerlayout/CustomerLayout"));
 
 const Register = lazy(() => import("./customerlayout/pages/Register"));
@@ -34,6 +34,8 @@ const Approval = lazy(() => import("./Adminlayout/pages/Approval"));
 const App = () => {
   return (
     <BrowserRouter>
+      <ScrollToSection />
+
       <Suspense fallback={<div className="page-loading">Loading...</div>}>
         <Routes>
           <Route element={<CustomerLayout />}>

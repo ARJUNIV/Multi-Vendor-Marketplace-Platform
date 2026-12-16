@@ -19,3 +19,14 @@ body {
   font-size: 15px;
   font-weight: 500;
 }
+html {
+  scroll-behavior: smooth;
+}
+
+#home,
+#categories,
+#featured-products,
+#offers,
+#footer {
+  scroll-margin-top: 110px;
+}

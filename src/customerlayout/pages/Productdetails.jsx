@@ -1,4 +1,3 @@
-
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -27,6 +26,9 @@ const Productdetails = () => {
   const [reviewsError, setReviewsError] = useState("");
 
   const [cartToast, setCartToast] = useState(false);
+
+  const [loginPopup, setLoginPopup] = useState(false);
+  const [loginRedirect, setLoginRedirect] = useState("/cart");
 
   const [reviewForm, setReviewForm] = useState({
     rating: 5,
@@ -207,14 +209,8 @@ const Productdetails = () => {
     const isLoggedIn = await checkAuthentication();
 
     if (!isLoggedIn) {
-      navigate("/login", {
-        state: {
-          from: {
-            pathname: "/cart"
-          }
-        }
-      });
-
+      setLoginRedirect("/cart");
+      setLoginPopup(true);
       return;
     }
 
@@ -249,11 +245,19 @@ const Productdetails = () => {
       setCartMessage("");
       setCartToast(true);
     } catch (error) {
-      setCartMessage(
-        error.response?.data?.detail ||
-        error.response?.data?.message ||
-        "Unable to add product to cart."
-      );
+      if (
+        error.response?.status === 401 ||
+        error.response?.status === 403
+      ) {
+        setLoginRedirect("/cart");
+        setLoginPopup(true);
+      } else {
+        setCartMessage(
+          error.response?.data?.detail ||
+          error.response?.data?.message ||
+          "Unable to add product to cart."
+        );
+      }
     } finally {
       setCartLoading(false);
     }
@@ -273,18 +277,8 @@ const Productdetails = () => {
     const isLoggedIn = await checkAuthentication();
 
     if (!isLoggedIn) {
-      navigate("/login", {
-        state: {
-          from: {
-            pathname: "/checkout"
-          },
-          buyNow: {
-            variant_id: selectedVariant.id,
-            quantity: quantity
-          }
-        }
-      });
-
+      setLoginRedirect("/checkout");
+      setLoginPopup(true);
       return;
     }
 
@@ -317,11 +311,19 @@ const Productdetails = () => {
 
       navigate("/checkout");
     } catch (error) {
-      alert(
-        error.response?.data?.detail ||
-        error.response?.data?.message ||
-        "Unable to continue. Please try again."
-      );
+      if (
+        error.response?.status === 401 ||
+        error.response?.status === 403
+      ) {
+        setLoginRedirect("/checkout");
+        setLoginPopup(true);
+      } else {
+        alert(
+          error.response?.data?.detail ||
+          error.response?.data?.message ||
+          "Unable to continue. Please try again."
+        );
+      }
     } finally {
       setCartLoading(false);
     }
@@ -385,6 +387,61 @@ const Productdetails = () => {
   return (
     <div className="product-details-page">
 
+      {loginPopup && (
+        <div className="login-popup-overlay">
+          <div className="login-popup">
+
+            <button
+              className="login-popup-close"
+              onClick={() => setLoginPopup(false)}
+            >
+              <X size={20} />
+            </button>
+
+            <div className="login-popup-icon">
+              <ShoppingCart size={30} />
+            </div>
+
+            <h2>Login Required</h2>
+
+            <p>
+              Please login to your account to continue shopping.
+            </p>
+
+            <button
+              className="login-popup-button"
+              onClick={() =>
+                navigate("/login", {
+                  state: {
+                    from: {
+                      pathname: loginRedirect
+                    },
+                    ...(loginRedirect === "/checkout"
+                      ? {
+                          buyNow: {
+                            variant_id: selectedVariant.id,
+                            quantity: quantity
+                          }
+                        }
+                      : {})
+                  }
+                })
+              }
+            >
+              Login Now
+            </button>
+
+            <button
+              className="login-popup-cancel"
+              onClick={() => setLoginPopup(false)}
+            >
+              Continue Shopping
+            </button>
+
+          </div>
+        </div>
+      )}
+
       {cartToast && (
         <div className="cart-toast">
           <div className="cart-toast-icon">
@@ -416,7 +473,6 @@ const Productdetails = () => {
         <div className="product-gallery">
 
           <div className="product-thumbnails">
-
             {product.images?.map((image) => (
               <img
                 key={image.id}
@@ -430,7 +486,6 @@ const Productdetails = () => {
                 }
               />
             ))}
-
           </div>
 
           <div className="product-main-image">
@@ -466,7 +521,6 @@ const Productdetails = () => {
           </div>
 
           <div className="product-price-section">
-
             <h2>
               ₹{price.toLocaleString("en-IN")}
             </h2>
@@ -482,7 +536,6 @@ const Productdetails = () => {
                 {discount}% OFF
               </span>
             )}
-
           </div>
 
           <p className="sold-count">
@@ -494,11 +547,9 @@ const Productdetails = () => {
               className="product-option"
               key={option.name}
             >
-
               <h4>{option.name}</h4>
 
               <div className="option-values">
-
                 {option.values.map((value) => (
                   <button
                     key={value}
@@ -514,9 +565,7 @@ const Productdetails = () => {
                     {value}
                   </button>
                 ))}
-
               </div>
-
             </div>
           ))}
 
@@ -527,11 +576,9 @@ const Productdetails = () => {
           </p>
 
           <div className="quantity-section">
-
             <h4>Quantity:</h4>
 
             <div className="quantity-controls">
-
               <button
                 onClick={decreaseQuantity}
                 disabled={quantity <= 1}
@@ -547,9 +594,7 @@ const Productdetails = () => {
               >
                 +
               </button>
-
             </div>
-
           </div>
 
           <div className="total-price">
@@ -585,30 +630,16 @@ const Productdetails = () => {
 
           {product.seller && (
             <div className="seller-information">
-
               <h3>Sold By</h3>
-
               <h4>{product.seller.store_name}</h4>
-
               <p>{product.seller.description}</p>
-
-              <p>
-                Location: {product.seller.location}
-              </p>
-
-              <p>
-                Seller Rating: ⭐ {product.seller.rating}
-              </p>
-
-              <p>
-                Products: {product.seller.product_count}
-              </p>
-
+              <p>Location: {product.seller.location}</p>
+              <p>Seller Rating: ⭐ {product.seller.rating}</p>
+              <p>Products: {product.seller.product_count}</p>
             </div>
           )}
 
         </div>
-
       </div>
 
       <div className="product-extra-details">
@@ -648,7 +679,6 @@ const Productdetails = () => {
 
           {activeTab === "description" && (
             <div>
-
               <h3>Product Description</h3>
 
               <p>
@@ -662,13 +692,11 @@ const Productdetails = () => {
                   ))}
                 </ul>
               )}
-
             </div>
           )}
 
           {activeTab === "specification" && (
             <div>
-
               <h3>Product Specification</h3>
 
               {Object.keys(product.specifications || {}).length > 0 ? (
@@ -678,18 +706,14 @@ const Productdetails = () => {
                       className="specification-row"
                       key={key}
                     >
-
                       <strong>{key}</strong>
-
                       <span>{String(value)}</span>
-
                     </div>
                   )
                 )
               ) : (
                 <p>No specifications available.</p>
               )}
-
             </div>
           )}
 
@@ -711,7 +735,6 @@ const Productdetails = () => {
                   <label>Your rating</label>
 
                   <div className="rating-selector">
-
                     {[1, 2, 3, 4, 5].map((star) => (
                       <Star
                         key={star}
@@ -735,7 +758,6 @@ const Productdetails = () => {
                         style={{ cursor: "pointer" }}
                       />
                     ))}
-
                   </div>
 
                   <label className="review-title">
@@ -797,7 +819,6 @@ const Productdetails = () => {
                   </button>
 
                 </form>
-
               </div>
 
               <div className="review-list">
@@ -810,13 +831,10 @@ const Productdetails = () => {
                   </p>
                 ) : reviews.length === 0 ? (
                   <div className="no-reviews">
-
                     <h3>No reviews yet</h3>
-
                     <p>
                       Be the first customer to review this product.
                     </p>
-
                   </div>
                 ) : (
                   reviews.map((review) => (
@@ -824,7 +842,6 @@ const Productdetails = () => {
                       className="review-card"
                       key={review.id}
                     >
-
                       <div className="review-user">
 
                         <div className="review-avatar">
@@ -832,7 +849,6 @@ const Productdetails = () => {
                         </div>
 
                         <div className="review-user-info">
-
                           <h4>{review.customer_name}</h4>
 
                           <span className="review-date">
@@ -840,13 +856,10 @@ const Productdetails = () => {
                               review.created_at
                             ).toLocaleDateString("en-IN")}
                           </span>
-
                         </div>
-
                       </div>
 
                       <div className="review-stars">
-
                         {[1, 2, 3, 4, 5].map((star) => (
                           <Star
                             key={star}
@@ -863,7 +876,6 @@ const Productdetails = () => {
                             }
                           />
                         ))}
-
                       </div>
 
                       <h4 className="review-title">
@@ -873,18 +885,15 @@ const Productdetails = () => {
                       <p className="review-comment">
                         {review.comment}
                       </p>
-
                     </div>
                   ))
                 )}
 
               </div>
-
             </div>
           )}
 
         </div>
-
       </div>
 
     </div>

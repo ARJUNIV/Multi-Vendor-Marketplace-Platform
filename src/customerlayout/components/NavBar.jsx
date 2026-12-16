@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 import {
   Search,
@@ -5,6 +6,7 @@ import {
   User,
   Menu,
   ChevronDown,
+  X
 } from "lucide-react";
 import "./NavBar.css";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -18,22 +20,54 @@ const NavBar = () => {
   const [openMenu, setOpenMenu] = useState(false);
   const [profile, setProfile] = useState(null);
   const [accountOpen, setAccountOpen] = useState(false);
+  const [loginPopup, setLoginPopup] = useState(false);
+  const [profileLoading, setProfileLoading] = useState(true);
+
+  const fetchProfile = async () => {
+    try {
+      const response = await axios.get(
+        "/api/v1/customer/profile/",
+        {
+          withCredentials: true,
+        }
+      );
+
+      setProfile(response.data);
+      return response.data;
+    } catch (error) {
+      setProfile(null);
+      return null;
+    }
+  };
 
   useEffect(() => {
-    const fetchProfile = async () => {
-      try {
-        const response = await axios.get("/api/v1/customer/profile/", {
-          withCredentials: true,
-        });
-
-        setProfile(response.data);
-      } catch (error) {
-        setProfile(null);
-      }
+    const loadProfile = async () => {
+      setProfileLoading(true);
+      await fetchProfile();
+      setProfileLoading(false);
     };
 
-    fetchProfile();
+    loadProfile();
   }, [location.pathname]);
+
+  useEffect(() => {
+    const handleLogin = () => {
+      fetchProfile();
+    };
+
+    const handleLogoutEvent = () => {
+      setProfile(null);
+      setAccountOpen(false);
+    };
+
+    window.addEventListener("user-logged-in", handleLogin);
+    window.addEventListener("user-logged-out", handleLogoutEvent);
+
+    return () => {
+      window.removeEventListener("user-logged-in", handleLogin);
+      window.removeEventListener("user-logged-out", handleLogoutEvent);
+    };
+  }, []);
 
   const getInitials = (name) => {
     if (!name || typeof name !== "string") {
@@ -56,9 +90,26 @@ const NavBar = () => {
     return (firstInitial + lastInitial).toUpperCase();
   };
 
+  const handleCartClick = async () => {
+    if (profile) {
+      navigate("/cart");
+      return;
+    }
+
+    const userProfile = await fetchProfile();
+
+    if (userProfile) {
+      navigate("/cart");
+    } else {
+      setLoginPopup(true);
+    }
+  };
+
   const handleLogout = async () => {
     setProfile(null);
     setAccountOpen(false);
+
+    window.dispatchEvent(new Event("user-logged-out"));
 
     try {
       const csrftoken = Cookies.get("csrftoken");
@@ -83,8 +134,68 @@ const NavBar = () => {
 
   return (
     <section className="nav-bar">
+
+      {loginPopup && (
+        <div
+          className="login-popup-overlay"
+          onClick={() => setLoginPopup(false)}
+        >
+          <div
+            className="login-popup"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="login-popup-close"
+              onClick={() => setLoginPopup(false)}
+            >
+              <X size={20} />
+            </button>
+
+            <div className="login-popup-icon">
+              <ShoppingCart size={30} />
+            </div>
+
+            <h2>Login Required</h2>
+
+            <p>
+              Please login to your account to view your shopping cart.
+            </p>
+
+            <button
+              type="button"
+              className="login-popup-button"
+              onClick={() => {
+                setLoginPopup(false);
+                navigate("/login", {
+                  state: {
+                    from: {
+                      pathname: "/cart",
+                    },
+                  },
+                });
+              }}
+            >
+              Login Now
+            </button>
+
+            <button
+              type="button"
+              className="login-popup-cancel"
+              onClick={() => setLoginPopup(false)}
+            >
+              Continue Shopping
+            </button>
+          </div>
+        </div>
+      )}
+
       <div className="nav-top">
-        <div className="nav-logo" onClick={() => navigate("/")}>
+
+        <div
+          className="nav-logo"
+          onClick={() => navigate("/")}
+        >
           <h2>MarketHub</h2>
           <p>Multi-Vendor Marketplace</p>
         </div>
@@ -101,16 +212,18 @@ const NavBar = () => {
         </div>
 
         <div className="nav-actions">
+
           <button
             type="button"
             className="nav-icon"
-            onClick={() => navigate("/cart")}
+            onClick={handleCartClick}
           >
             <ShoppingCart size={19} />
             <span>Cart</span>
           </button>
 
           <div className="account-dropdown">
+
             <button
               type="button"
               className="nav-icon account-button"
@@ -118,7 +231,9 @@ const NavBar = () => {
             >
               {profile ? (
                 <div className="navbar-avatar">
-                  {getInitials(profile.full_name || profile.name)}
+                  {getInitials(
+                    profile.full_name || profile.name
+                  )}
                 </div>
               ) : (
                 <User size={19} />
@@ -130,6 +245,7 @@ const NavBar = () => {
 
             {accountOpen && (
               <div className="account-dropdown-menu">
+
                 {profile ? (
                   <>
                     <Link
@@ -176,9 +292,12 @@ const NavBar = () => {
                     Login
                   </Link>
                 )}
+
               </div>
             )}
+
           </div>
+
         </div>
 
         <button
@@ -188,30 +307,46 @@ const NavBar = () => {
         >
           <Menu />
         </button>
+
       </div>
 
       <div className={`nav-bottom ${openMenu ? "show" : ""}`}>
-        <button type="button" className="category-btn">
-          <Menu size={16} />
-          All Categories
-          <ChevronDown size={15} />
-        </button>
 
         <nav className="nav-links">
+
           <Link
             to="/"
             className={location.pathname === "/" ? "active" : ""}
+            onClick={() => setOpenMenu(false)}
           >
             Home
           </Link>
 
-          <Link to="/product">Shop</Link>
+          <Link
+            to="/product"
+            onClick={() => setOpenMenu(false)}
+          >
+            Shop
+          </Link>
 
-          <Link to="/sellers">Stores</Link>
+          <Link
+            to="/sellers"
+            onClick={() => setOpenMenu(false)}
+          >
+            Stores
+          </Link>
 
-          <Link to="/deals">Deals</Link>
+          <Link
+            to="/deals"
+            onClick={() => setOpenMenu(false)}
+          >
+            Deals
+          </Link>
+
         </nav>
+
       </div>
+
     </section>
   );
 };
