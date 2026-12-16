@@ -13,6 +13,7 @@ const CartPage = () => {
   const [totalAmount, setTotalAmount] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [loginRequired, setLoginRequired] = useState(false);
 
   const getCsrfToken = () => {
     return document.cookie
@@ -31,7 +32,7 @@ const CartPage = () => {
         withCredentials: true,
         timeout: 15000,
       });
-
+      setLoginRequired(false);
       setCartlist(response.data.items || []);
       setSubtotal(Number(response.data.subtotal || 0));
       setDeliveryCharge(Number(response.data.delivery_fee || 0));
@@ -39,7 +40,13 @@ const CartPage = () => {
 
       setError("");
     } catch (error) {
-      setError("Unable to load cart");
+      if (error.response?.status === 401 || error.response?.status === 403) {
+        setLoginRequired(true);
+        setCartlist([]);
+        setError("");
+      } else {
+        setError("Unable to load cart");
+      }
     } finally {
       if (showLoading) {
         setLoading(false);
@@ -63,7 +70,7 @@ const CartPage = () => {
           headers: {
             "X-CSRFToken": getCsrfToken(),
           },
-        }
+        },
       );
 
       await getCart(false);
@@ -103,6 +110,24 @@ const CartPage = () => {
     return <h2 className="loading-cart">Loading cart...</h2>;
   }
 
+  if (loginRequired) {
+    return (
+      <div className="cart-page">
+        <div className="cart-container">
+          <div className="empty-cart">
+            <ShoppingBag size={65} />
+
+            <h2>Login Required</h2>
+
+            <p>Please login to your account to view your cart.</p>
+
+            <button onClick={() => navigate("/login")}>Login Now</button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="cart-page">
       <div className="cart-container">
@@ -119,9 +144,7 @@ const CartPage = () => {
 
             <h2>Your Cart is Empty</h2>
 
-            <p>
-              Looks like you haven't added anything to your cart.
-            </p>
+            <p>Looks like you haven't added anything to your cart.</p>
 
             <button onClick={() => navigate("/product")}>
               Continue shopping
@@ -133,15 +156,9 @@ const CartPage = () => {
               <h3>Cart Items ({cartlist.length})</h3>
 
               {cartlist.map((item) => (
-                <div
-                  className="cart-produt-cart"
-                  key={item.variant_id}
-                >
+                <div className="cart-produt-cart" key={item.variant_id}>
                   <div className="cart-product-image">
-                    <img
-                      src={item.image}
-                      alt={item.product_name}
-                    />
+                    <img src={item.image} alt={item.product_name} />
                   </div>
 
                   <div className="cart-product-info">
@@ -177,15 +194,11 @@ const CartPage = () => {
                   </div>
 
                   <div className="cart-item-total">
-                    <strong>
-                      ₹{Number(item.line_total || 0).toFixed(2)}
-                    </strong>
+                    <strong>₹{Number(item.line_total || 0).toFixed(2)}</strong>
                   </div>
 
                   <div className="cart-remove-btn">
-                    <button
-                      onClick={() => removeProduct(item.variant_id)}
-                    >
+                    <button onClick={() => removeProduct(item.variant_id)}>
                       Remove
                     </button>
                   </div>
@@ -196,17 +209,11 @@ const CartPage = () => {
             <div className="cart-summary">
               <h3>Order summary</h3>
 
-              <p>
-                Subtotal: ₹{subtotal.toFixed(2)}
-              </p>
+              <p>Subtotal: ₹{subtotal.toFixed(2)}</p>
 
-              <p>
-                Delivery: ₹{deliveryCharge.toFixed(2)}
-              </p>
+              <p>Delivery: ₹{deliveryCharge.toFixed(2)}</p>
 
-              <h3>
-                Total Amount: ₹{totalAmount.toFixed(2)}
-              </h3>
+              <h3>Total Amount: ₹{totalAmount.toFixed(2)}</h3>
 
               <button onClick={() => navigate("/checkout")}>
                 Proceed to Checkout

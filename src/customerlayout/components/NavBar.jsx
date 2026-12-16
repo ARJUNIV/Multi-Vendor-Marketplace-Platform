@@ -73,9 +73,9 @@ const NavBar = () => {
           },
         }
       );
-
-      navigate("/login");
     } catch (error) {
+      console.error("Logout error:", error);
+    } finally {
       setProfile(null);
       navigate("/login");
     }
@@ -130,42 +130,44 @@ const NavBar = () => {
 
             {accountOpen && (
               <div className="account-dropdown-menu">
-                <Link
-                  to="/account"
-                  onClick={() => setAccountOpen(false)}
-                >
-                  My Account
-                </Link>
-
-                <Link
-                  to="/orders"
-                  onClick={() => setAccountOpen(false)}
-                >
-                  My Orders
-                </Link>
-
-                <Link
-                  to="/wishlist"
-                  onClick={() => setAccountOpen(false)}
-                >
-                  My Wishlist
-                </Link>
-
-                <Link
-                  to="/profile"
-                  onClick={() => setAccountOpen(false)}
-                >
-                  My Profile
-                </Link>
-
                 {profile ? (
-                  <button
-                    type="button"
-                    className="dropdown-logout"
-                    onClick={handleLogout}
-                  >
-                    Logout
-                  </button>
+                  <>
+                    <Link
+                      to="/account"
+                      onClick={() => setAccountOpen(false)}
+                    >
+                      My Account
+                    </Link>
+
+                    <Link
+                      to="/orders"
+                      onClick={() => setAccountOpen(false)}
+                    >
+                      My Orders
+                    </Link>
+
+                    <Link
+                      to="/wishlist"
+                      onClick={() => setAccountOpen(false)}
+                    >
+                      My Wishlist
+                    </Link>
+
+                    <Link
+                      to="/profile"
+                      onClick={() => setAccountOpen(false)}
+                    >
+                      My Profile
+                    </Link>
+
+                    <button
+                      type="button"
+                      className="dropdown-logout"
+                      onClick={handleLogout}
+                    >
+                      Logout
+                    </button>
+                  </>
                 ) : (
                   <Link
                     to="/login"
