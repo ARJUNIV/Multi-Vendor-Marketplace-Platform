@@ -154,7 +154,7 @@ const ProductsPage = () => {
   const { toggleWishlist, isWishlisted } = useWishlist();
 
   const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
+  
   const [error, setError] = useState("");
 
   const [search, setSearch] = useState("");
@@ -166,7 +166,7 @@ const ProductsPage = () => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        setLoading(true);
+        
         setError("");
 
         const response = await fetch(
@@ -307,13 +307,7 @@ const ProductsPage = () => {
     );
   };
 
-  if (loading) {
-    return (
-      <div className="shop-page">
-        <h2>Loading products...</h2>
-      </div>
-    );
-  }
+  
 
   if (error) {
     return (

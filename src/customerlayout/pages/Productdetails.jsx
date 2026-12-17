@@ -14,7 +14,7 @@ const Productdetails = () => {
   const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState("description");
 
-  const [loading, setLoading] = useState(true);
+  
   const [error, setError] = useState("");
 
   const [cartLoading, setCartLoading] = useState(false);
@@ -43,7 +43,7 @@ const Productdetails = () => {
   useEffect(() => {
     const fetchProduct = async () => {
       try {
-        setLoading(true);
+       
         setError("");
 
         const response = await axios.get(
@@ -142,10 +142,7 @@ const Productdetails = () => {
     }
   };
 
-  if (loading) {
-    return <h2>Loading product details...</h2>;
-  }
-
+ 
   if (error) {
     return <h2>{error}</h2>;
   }
@@ -453,8 +450,8 @@ const Productdetails = () => {
             <p>{product.name}</p>
             <span>Your item is ready for checkout.</span>
 
-            <button onClick={() => navigate("/cart")}>
-              <ShoppingCart size={15} />
+            <button onClick={() => navigate("/cart")} className="cart-toast-view-button">
+              <ShoppingCart size={15}  />
               View Cart
             </button>
           </div>
