@@ -219,7 +219,7 @@ const NavBar = () => {
             onClick={handleCartClick}
           >
             <ShoppingCart size={19} />
-            <span>Cart</span>
+            
           </button>
 
           <div className="account-dropdown">
