@@ -62,6 +62,7 @@ const CheckoutPage = () => {
   const [checkoutLoading, setCheckoutLoading] = useState(false);
   const [checkoutError, setCheckoutError] = useState("");
 
+  // Store the order details after creating an order
   const [orderReference, setOrderReference] = useState("");
   const [orderData, setOrderData] = useState(null);
 
@@ -456,6 +457,7 @@ const CheckoutPage = () => {
     }
   };
 
+  // Load Razorpay checkout script only when the customer needs to pay
   const loadRazorpayScript = () => {
     return new Promise((resolve) => {
       if (window.Razorpay) {
@@ -475,6 +477,7 @@ const CheckoutPage = () => {
     });
   };
 
+  // Create the order first and then start the payment process
   const handleCreateOrder = async () => {
     try {
       setCheckoutLoading(true);
@@ -501,6 +504,7 @@ const CheckoutPage = () => {
         }
       );
 
+      // Get the order details returned by the backend
       const createdOrder = response.data.data;
 
       if (!createdOrder?.order_reference) {
@@ -512,6 +516,7 @@ const CheckoutPage = () => {
       setOrderReference(createdOrder.order_reference);
       setOrderData(createdOrder);
 
+      // COD orders don't need Razorpay payment
       if (paymentMethod === "COD") {
         setCurrentStep(4);
 
@@ -520,6 +525,7 @@ const CheckoutPage = () => {
         return;
       }
 
+      // Start Razorpay only for online payments
       if (paymentMethod === "ONLINE_RAZORPAY") {
         await handleRazorpayPayment(
           createdOrder.order_reference
@@ -537,8 +543,10 @@ const CheckoutPage = () => {
     }
   };
 
+  // This function handles the complete Razorpay payment process
   const handleRazorpayPayment = async (reference) => {
     try {
+      // Load the Razorpay script before opening the payment window
       const scriptLoaded = await loadRazorpayScript();
 
       if (!scriptLoaded) {
@@ -547,6 +555,7 @@ const CheckoutPage = () => {
         );
       }
 
+      // Ask the backend to create a Razorpay order
       const headers = getRequestHeaders();
 
       const orderResponse = await axios.post(
@@ -562,6 +571,7 @@ const CheckoutPage = () => {
 
       const razorpayData = orderResponse.data;
 
+      // These details are used to open the Razorpay payment window
       const options = {
         key: razorpayData.key_id,
         amount: razorpayData.amount,
@@ -570,10 +580,12 @@ const CheckoutPage = () => {
         description: `Payment for ${reference}`,
         order_id: razorpayData.razorpay_order_id,
 
+        // This function runs after the customer completes payment
         handler: async (paymentResponse) => {
           try {
             const csrfHeaders = getRequestHeaders();
 
+            // Send the payment details to the backend for verification
             const verifyResponse = await axios.post(
               "/api/v1/payments/razorpay/verify/",
               {
@@ -592,6 +604,7 @@ const CheckoutPage = () => {
               }
             );
 
+            // Show success only after backend verification
             if (
               verifyResponse.data.status === "SUCCESS" &&
               verifyResponse.data.payment_status === "SUCCESS"
@@ -605,6 +618,7 @@ const CheckoutPage = () => {
 
               setCurrentStep(4);
 
+              // Refresh the cart after successful payment
               await getCartItems();
             } else {
               setCheckoutError(
@@ -621,6 +635,7 @@ const CheckoutPage = () => {
           }
         },
 
+        // Show a message if the customer closes the payment window
         modal: {
           ondismiss: () => {
             setCheckoutError(
@@ -634,8 +649,10 @@ const CheckoutPage = () => {
         },
       };
 
+      // Create the Razorpay payment window
       const razorpay = new window.Razorpay(options);
 
+      // Handle payment failure
       razorpay.on("payment.failed", (response) => {
         setCheckoutError(
           response.error?.description ||
@@ -643,6 +660,7 @@ const CheckoutPage = () => {
         );
       });
 
+      // Open the payment window
       razorpay.open();
     } catch (error) {
       setCheckoutError(

@@ -4,7 +4,6 @@ import "./CustomerProfile.css";
 
 const CustomerProfile = () => {
   const [profile, setProfile] = useState(null);
-  const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -20,9 +19,7 @@ const CustomerProfile = () => {
         setProfile(response.data);
       } catch (error) {
         setError("Unable to load customer profile");
-      } finally {
-        setLoading(false);
-      }
+      } 
     };
 
     fetchProfile();
@@ -49,9 +46,7 @@ const CustomerProfile = () => {
     return (firstInitials + lastInitials).toUpperCase();
   };
 
-  if (loading) {
-    return <h2>Loading Profile...</h2>;
-  }
+  
 
   if (error) {
     return <p>{error}</p>;
