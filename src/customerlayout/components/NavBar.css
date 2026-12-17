@@ -41,6 +41,7 @@
     display: flex;
     align-items: center;
     width: 45%;
+    min-width: 0;
     height: 43px;
     background-color: #f7f9f8;
     border: 1px solid #e5eae7;
@@ -56,6 +57,7 @@
 
 .nav-search-bar input {
     flex: 1;
+    min-width: 0;
     height: 100%;
     padding: 0 15px;
     border: none;
@@ -63,7 +65,6 @@
     background: transparent;
     font-size: 13px;
     color: #333;
-    min-width: 0;
 }
 
 .nav-search-bar input::placeholder {
@@ -73,6 +74,7 @@
 .nav-search-bar button {
     height: 100%;
     width: 48px;
+    flex-shrink: 0;
     border: none;
     background-color: #007A55;
     color: #fff;
@@ -448,12 +450,14 @@
 
 @media (max-width: 900px) {
     .nav-top {
-        gap: 15px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 12px;
         padding: 13px 3%;
     }
 
     .nav-logo {
-        min-width: 150px;
+        min-width: 0;
     }
 
     .nav-logo h2 {
@@ -461,7 +465,9 @@
     }
 
     .nav-search-bar {
-        width: 38%;
+        grid-column: 1 / -1;
+        grid-row: 2;
+        width: 100%;
     }
 
     .nav-actions {
@@ -469,32 +475,27 @@
     }
 
     .nav-bottom {
-        gap: 20px;
+        gap: 15px;
     }
 
     .nav-links {
-        gap: 22px;
+        gap: 20px;
     }
 }
 
 @media (max-width: 600px) {
     .nav-top {
-        display: grid;
-        grid-template-columns: 1fr auto;
-        gap: 12px;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px;
         padding: 12px 4%;
     }
 
-    .nav-logo {
-        min-width: auto;
-    }
-
     .nav-logo h2 {
-        font-size: 23px;
+        font-size: 22px;
     }
 
     .nav-logo p {
-        font-size: 10px;
+        font-size: 9px;
     }
 
     .nav-search-bar {
@@ -505,10 +506,7 @@
     }
 
     .nav-actions {
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        gap: 16px;
+        gap: 12px;
     }
 
     .nav-icon {
@@ -517,8 +515,8 @@
     }
 
     .nav-icon svg {
-        width: 22px;
-        height: 22px;
+        width: 21px;
+        height: 21px;
     }
 
     .nav-icon span {
@@ -526,52 +524,20 @@
     }
 
     .account-button {
-        min-height: 38px;
-        flex-direction: row;
-        gap: 5px;
-    }
-
-    .account-button > svg {
-        width: 22px !important;
-        height: 22px !important;
-        min-width: 22px;
-        min-height: 22px;
+        gap: 4px;
     }
 
     .account-button span {
         font-size: 10px;
     }
 
-    .navbar-avatar {
-        width: 29px;
-        height: 29px;
-        min-width: 29px;
-        font-size: 11px;
-    }
-
-    .account-button .navbar-avatar {
-        width: 29px;
-        height: 29px;
-        min-width: 29px;
-        min-height: 29px;
-    }
-
-    .account-dropdown-menu {
-        top: calc(100% + 8px);
-        right: 0;
-        width: 190px;
-    }
-
-    .menu-toggle {
-        display: none;
-    }
-
     .nav-bottom {
-        height: auto;
+        width: 100%;
+        height: 43px;
         padding: 0;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
+        display: block;
+        overflow-x: auto;
+        overflow-y: hidden;
     }
 
     .category-btn {
@@ -579,17 +545,31 @@
     }
 
     .nav-links {
-        display: flex;
-        justify-content: space-around;
-        gap: 8px;
+        width: max-content;
+        min-width: 100%;
         height: 43px;
-        padding: 0 8px;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 22px;
+        padding: 0 15px;
     }
 
     .nav-links a,
     .nav-section-link {
+        flex-shrink: 0;
         font-size: 11px;
         white-space: nowrap;
+    }
+
+    .nav-bottom::-webkit-scrollbar {
+        display: none;
+    }
+
+    .account-dropdown-menu {
+        top: calc(100% + 8px);
+        right: 0;
+        width: 190px;
     }
 
     .login-popup {
@@ -608,46 +588,23 @@
 
 @media (max-width: 380px) {
     .nav-logo h2 {
-        font-size: 21px;
+        font-size: 20px;
     }
 
     .nav-actions {
-        gap: 12px;
+        gap: 9px;
     }
 
     .nav-icon svg {
-        width: 20px;
-        height: 20px;
-    }
-
-    .account-button {
-        gap: 4px;
-    }
-
-    .account-button > svg {
-        width: 20px !important;
-        height: 20px !important;
-        min-width: 20px;
-        min-height: 20px;
+        width: 19px;
+        height: 19px;
     }
 
     .account-button span {
         font-size: 9px;
     }
 
-    .account-button .navbar-avatar {
-        width: 27px;
-        height: 27px;
-        min-width: 27px;
-        min-height: 27px;
-    }
-
     .nav-links {
-        gap: 10px;
-    }
-
-    .nav-links a,
-    .nav-section-link {
-        font-size: 10px;
+        gap: 18px;
     }
 }
