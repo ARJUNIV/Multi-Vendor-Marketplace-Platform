@@ -14,6 +14,7 @@ const CartPage = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [loginRequired, setLoginRequired] = useState(false);
+  const [loginRedirect, setLoginRedirect] = useState("/cart");
 
   const getCsrfToken = () => {
     return document.cookie
